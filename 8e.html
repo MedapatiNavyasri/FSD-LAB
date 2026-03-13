@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h2>Armstrong Number Checker</h2>
+    
+    <input type="number" id="numInput" placeholder="Enter a number">
+    <button onclick="checkArmstrong()">Check</button>
+    
+    <p id="result"></p>
+
+    <script>
+        function checkArmstrong() {
+            let number = document.getElementById("numInput").value;
+            let temp = number;
+            let sum = 0;
+
+            if (number === "") {
+                document.getElementById("result").innerHTML = "Please enter a number.";
+                return;
+            }
+
+            // Loop to extract digits
+            while (temp > 0) {
+                let digit = temp % 10;          // Get the last digit
+                sum += digit * digit * digit;   // Cube the digit and add to sum
+                temp = Math.floor(temp / 10);   // Remove the last digit
+            }
+
+            if (sum == number) {
+                document.getElementById("result").innerHTML = number + " is an Armstrong Number.";
+            } else {
+                document.getElementById("result").innerHTML = number + " is NOT an Armstrong Number.";
+            }
+        }
+    </script>
+
+</body>
+</html>

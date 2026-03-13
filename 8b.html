@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h3>Enter Date to Find Day</h3>
+    
+    Day: <input type="number" id="day" placeholder="DD" min="1" max="31">
+    Month: <input type="number" id="month" placeholder="MM" min="1" max="12">
+    Year: <input type="number" id="year" placeholder="YYYY">
+    
+    <button onclick="calculateDay()">Find Day</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateDay() {
+            // Get values from inputs
+            let d = document.getElementById("day").value;
+            let m = document.getElementById("month").value;
+            let y = document.getElementById("year").value;
+
+            if (!d || !m || !y) {
+                document.getElementById("result").innerHTML = "Please fill all fields.";
+                return;
+            }
+
+            // JavaScript months are 0-indexed (Jan = 0, Feb = 1)
+            // So we subtract 1 from the user's input
+            let dateObj = new Date(y, m - 1, d);
+            let dayNum = dateObj.getDay();
+            let dayName;
+
+            switch (dayNum) {
+                case 0: dayName = "Sunday"; break;
+                case 1: dayName = "Monday"; break;
+                case 2: dayName = "Tuesday"; break;
+                case 3: dayName = "Wednesday"; break;
+                case 4: dayName = "Thursday"; break;
+                case 5: dayName = "Friday"; break;
+                case 6: dayName = "Saturday"; break;
+                default: dayName = "Invalid Date";
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + dayName;
+        }
+    </script>
+
+</body>
+</html>

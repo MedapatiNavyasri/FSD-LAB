@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h2>Printing Object Data</h2>
+
+    <p><strong>For-In Loop (Directly on Object):</strong></p>
+    <div id="forIn"></div>
+
+    <p><strong>For-Of Loop (Using Object.entries):</strong></p>
+    <div id="forOf"></div>
+
+    <p><strong>ForEach Loop (Using Object.keys):</strong></p>
+    <div id="forEach"></div>
+
+    <script>
+        const student = {
+            name: "John Doe",
+            age: 21,
+            course: "Computer Science"
+        };
+
+        // 1. FOR...IN Loop
+        let res1 = "";
+        for (let key in student) {
+            res1 += key + ": " + student[key] + "<br>";
+        }
+        document.getElementById("forIn").innerHTML = res1;
+
+        // 2. FOR...OF Loop 
+        // We convert the object to an array of [key, value] pairs first
+        let res2 = "";
+        for (let [key, value] of Object.entries(student)) {
+            res2 += key + " -> " + value + "<br>";
+        }
+        document.getElementById("forOf").innerHTML = res2;
+
+        // 3. FOR-EACH Loop
+        // We get an array of keys and then iterate
+        let res3 = "";
+        Object.keys(student).forEach(function(key) {
+            res3 += "Field: " + key + " | Value: " + student[key] + "<br>";
+        });
+        document.getElementById("forEach").innerHTML = res3;
+    </script>
+
+</body>
+</html>
